@@ -21,17 +21,17 @@ public class Transaction {
         return senderId;
     }
 
-    public void setSenderId(long senderId) {
-        this.senderId = senderId;
-    }
+//    public void setSenderId(long senderId) {
+//        this.senderId = senderId;
+//    }
 
     public long getRecipientId() {
         return recipientId;
     }
 
-    public void setRecipientId(long recipientId) {
-        this.recipientId = recipientId;
-    }
+//    public void setRecipientId(long recipientId) {
+//        this.recipientId = recipientId;
+//    }
 
     public float getAmount() {
         return amount;

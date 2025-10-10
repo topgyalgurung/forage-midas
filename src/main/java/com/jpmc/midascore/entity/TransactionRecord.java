@@ -2,6 +2,8 @@ package com.jpmc.midascore.entity;
 
 import jakarta.persistence.*;
 
+// to record transaction
+
 @Entity
 public class TransactionRecord {
 
@@ -15,17 +17,35 @@ public class TransactionRecord {
 
     @ManyToOne
     @JoinColumn(name="recepientId", nullable = false)
-    private UserRecord recepient;
+    private UserRecord recipient;
 
     @Column(nullable = false)
     private float amount;
 
+    // task 4:
+    @Column(nullable = false)
+    private double incentive;
+
     protected TransactionRecord() {}
 
-    public TransactionRecord(UserRecord sender, UserRecord recepient, float amount) {
+    public TransactionRecord(UserRecord sender, UserRecord recipient, float amount) {
         this.sender = sender;
-        this.recepient = recepient;
+        this.recipient = recipient;
         this.amount = amount;
+        this.incentive = amount;
+    }
+    public TransactionRecord(UserRecord sender, UserRecord recipient, float amount, double incentive) {
+        this.sender = sender;
+        this.recipient = recipient;
+        this.amount = amount;
+        this.incentive = incentive;
+    }
+
+    public double getIncentive(){
+        return incentive;
+    }
+    public void setIncentive(double incentive){
+        this.incentive = incentive;
     }
 
     public Long getId() {
@@ -33,8 +53,9 @@ public class TransactionRecord {
     }
 
     public UserRecord getSender() {return sender;}
-    public UserRecord getRecepient() {return recepient;}
+    public UserRecord getRecipient() {return recipient;}
 
     public float getAmount() {return amount;}
+
 
 }
