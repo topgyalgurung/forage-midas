@@ -7,6 +7,7 @@ public class Transaction {
     private long senderId;
     private long recipientId;
     private float amount;
+    public float incentive;
 
     public Transaction() {
     }
@@ -15,30 +16,37 @@ public class Transaction {
         this.senderId = senderId;
         this.recipientId = recipientId;
         this.amount = amount;
+        this.incentive = 0;
+
+
     }
 
     public long getSenderId() {
         return senderId;
     }
 
-//    public void setSenderId(long senderId) {
-//        this.senderId = senderId;
-//    }
 
     public long getRecipientId() {
         return recipientId;
     }
 
-//    public void setRecipientId(long recipientId) {
-//        this.recipientId = recipientId;
-//    }
+    public void setRecipientId(long recipientId) {
+        this.recipientId = recipientId;
+    }
 
-    public float getAmount() {
+    public double getAmount() {
         return amount;
     }
 
     public void setAmount(float amount) {
         this.amount = amount;
+    }
+
+    public float getIncentiveAmount() {
+        return incentive;
+    }
+    public void setIncentiveAmount(float incentive) {
+        this.incentive= incentive;
     }
 
     @Override
